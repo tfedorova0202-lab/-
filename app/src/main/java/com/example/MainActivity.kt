@@ -326,7 +326,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    if (showStorePublishingDialog) {
+                    if (com.example.BuildConfig.DEBUG && showStorePublishingDialog) {
                         com.example.ui.StorePublishingDialog(
                             onDismiss = { showStorePublishingDialog = false }
                         )
@@ -530,7 +530,7 @@ class MainActivity : ComponentActivity() {
                         AlertDialog(
                             onDismissRequest = { bkiError = null },
                             title = { Text("Ошибка анализа") },
-                            text = { Text(bkiError ?: "Неизвестная ошибка. Проверьте GEMINI_API_KEY в настройках.") },
+                            text = { Text(bkiError ?: "Не удалось выполнить анализ документа. Проверьте подключение к сети и настройки ИИ в профиле.") },
                             confirmButton = {
                                 Button(onClick = { bkiError = null }) { Text("ОК") }
                             }

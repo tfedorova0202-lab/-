@@ -146,55 +146,57 @@ fun ProfileDialog(
                     }
                 }
 
-                // Блок макетов приложений (Showcase Mockup Mode)
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.PhoneAndroid,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Размещение в макетах приложений", style = MaterialTheme.typography.titleSmall)
-                        }
-                        Text(
-                            text = "Автоматическая загрузка эталонных кейсов для создания скриншотов и презентационных макетов стора.",
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            OutlinedButton(
-                                onClick = {
-                                    onLoadMockupData()
-                                    mockupStatus = "✓ Данные для макетов загружены в реестр"
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Загрузить макеты")
+                // Блок макетов приложений (только для DEBUG-сборок при снятии скриншотов)
+                if (com.example.BuildConfig.DEBUG) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.PhoneAndroid,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.secondary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Размещение в макетах приложений (DEBUG)", style = MaterialTheme.typography.titleSmall)
                             }
-                            OutlinedButton(
-                                onClick = {
-                                    onClearAllDebts()
-                                    mockupStatus = "✓ Реестр очищен"
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Очистить")
-                            }
-                        }
-                        if (mockupStatus != null) {
                             Text(
-                                text = mockupStatus!!,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary
+                                text = "Автоматическая загрузка эталонных кейсов для создания скриншотов и презентационных макетов стора.",
+                                style = MaterialTheme.typography.bodySmall
                             )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        onLoadMockupData()
+                                        mockupStatus = "✓ Данные для макетов загружены в реестр"
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("Загрузить макеты")
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        onClearAllDebts()
+                                        mockupStatus = "✓ Реестр очищен"
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("Очистить")
+                                }
+                            }
+                            if (mockupStatus != null) {
+                                Text(
+                                    text = mockupStatus!!,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
                         }
                     }
                 }
@@ -463,14 +465,16 @@ fun ProfileDialog(
                             }
                         }
 
-                        Button(
-                            onClick = onOpenStorePublishingClick,
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
-                        ) {
-                            Icon(Icons.Default.Storefront, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Пакет для публикации (Google Play / RuStore)", fontSize = 12.sp)
+                        if (com.example.BuildConfig.DEBUG) {
+                            Button(
+                                onClick = onOpenStorePublishingClick,
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
+                            ) {
+                                Icon(Icons.Default.Storefront, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Пакет для публикации (DEBUG)", fontSize = 12.sp)
+                            }
                         }
                     }
                 }
@@ -516,74 +520,12 @@ fun ProfileDialog(
         }
     )
 
-    // Диалог: Финансовый дисклеймер (Google Play Financial Services / Personal Loans Policy)
     if (showFinancialDisclaimerDialog) {
-        AlertDialog(
-            onDismissRequest = { showFinancialDisclaimerDialog = false },
-            icon = { Icon(Icons.Default.Security, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-            title = { Text("Юридический дисклеймер", style = MaterialTheme.typography.titleMedium) },
-            text = {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "1. ПРАВОВОЙ СТАТУС СЕРВИСА:\n" +
-                                "Мобильное приложение «ЮрПомощник» является персональным правовым калькулятором, справочно-аналитическим сервисом и реестром личного учета задолженностей.\n\n" +
-                                "2. НЕ ЯВЛЯЕТСЯ КРЕДИТОРОМ:\n" +
-                                "Сервис НЕ ЯВЛЯЕТСЯ микрофинансовой (МФК/МКК), кредитной или банковской организацией, НЕ ВЫДАЕТ потребительские кредиты, займы, ссуды и НЕ ОКАЗЫВАЕТ посреднических услуг по выдаче займов.\n\n" +
-                                "3. СПРАВОЧНО-РАСЧЕТНЫЙ ХАРАКТЕР:\n" +
-                                "Все расчеты «План / Факт» и срез неустоек основаны на официальных нормах законодательства РФ (ст. 333, 809 ГК РФ, ч. 23 ст. 5 ФЗ № 353-ФЗ). Итоговые суммы снижения подлежат утверждению судом или соглашением сторон.\n\n" +
-                                "4. СВЕРКА ДОКУМЕНТОВ:\n" +
-                                "Сформированные заявления и процессуальные документы носят типовой характер и требуют сверки с материалами дела перед подачей в суд или ФССП.",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            },
-            confirmButton = {
-                Button(onClick = { showFinancialDisclaimerDialog = false }) {
-                    Text("Понятно")
-                }
-            }
-        )
+        FinancialDisclaimerDialog(onDismiss = { showFinancialDisclaimerDialog = false })
     }
 
-    // Диалог: Политика конфиденциальности (Privacy Policy & 152-ФЗ РФ)
     if (showPrivacyPolicyDialog) {
-        AlertDialog(
-            onDismissRequest = { showPrivacyPolicyDialog = false },
-            icon = { Icon(Icons.Default.Policy, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-            title = { Text("Политика конфиденциальности (152-ФЗ)", style = MaterialTheme.typography.titleMedium) },
-            text = {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "1. ЛОКАЛЬНОЕ ХРАНЕНИЕ И ПЕСОЧНИЦА ANDROID:\n" +
-                                "По умолчанию реестр долгов хранится в локальной базе SQLite/Room (debts_database) внутри изолированной песочницы приложения (App Sandbox; база не использует дополнительное шифрование SQLCipher). PIN-код хранится только в виде солёного хэша PBKDF2-SHA256. Автоматический облачный бэкап Android Auto Backup и перенос D2D отключены.\n\n" +
-                                "2. ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ (ОПЦИОНАЛЬНО):\n" +
-                                "При входе через Google-аккаунт записи реестра долгов и базовые метаданные профиля (UID, email, displayName) синхронизируются с Google Cloud Firestore (трансграничная передача данных — требуется оценка по ст. 12 и ч. 5 ст. 18 ФЗ № 152-ФЗ). В гостевом режиме «Инкогнито» облачная синхронизация не выполняется.\n\n" +
-                                "3. НЕЙРОСЕТЕВОЙ АНАЛИЗ (GEMINI API):\n" +
-                                "При отправке текстовых сообщений в ИИ встроенный фильтр PiiRedactor автоматически маскирует номера паспортов, карт, СНИЛС, ИНН, телефоны и email до отправки по HTTPS/TLS. При загрузке PDF/фотографий БКИ и договоров изображения передаются целиком без графического замазывания — перед отправкой запрашивается явное согласие пользователя.\n\n" +
-                                "4. НЕПЕРЕДАЧА КОЛЛЕКТОРАМ И РЕКЛАМНЫМ СЕТЯМ:\n" +
-                                "Приложение не содержит рекламных SDK и трекеров, не продаёт и не передаёт данные кредиторам или коллекторским агентствам.\n\n" +
-                                "5. ПОЛНОЕ УДАЛЕНИЕ ДАННЫХ И АККАУНТА (DATA DELETION):\n" +
-                                "Кнопка «Удалить все персональные данные и реестр» удаляет локальную БД Room, настройки, кэш сгенерированных PDF/CSV, локальные отчёты, а при активной Google-сессии — документы в Firestore и учётную запись Firebase Auth.",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            },
-            confirmButton = {
-                Button(onClick = { showPrivacyPolicyDialog = false }) {
-                    Text("Понятно")
-                }
-            }
-        )
+        PrivacyPolicyDialog(onDismiss = { showPrivacyPolicyDialog = false })
     }
 
     // Диалог: Подтверждение полного удаления всех данных (Google Play Account / Data Deletion)

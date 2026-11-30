@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Удаление аккаунта и данных — ЮрПомощник</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 32px auto; padding: 0 20px; line-height: 1.65; color: #1c1e21; }
+    h1, h2 { color: #0f3d6e; }
+    .meta { color: #555; font-size: 0.95rem; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 24px; }
+    .step { background: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+    code { background: #eef1f5; padding: 2px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Удаление аккаунта и персональных данных — «ЮрПомощник»</h1>
+  <div class="meta">
+    Приложение: <strong>ЮрПомощник</strong> (Package ID: <code>com.aistudio.legaldebthelp.vxbq</code>)<br>
+    Соответствие: Google Play Account Deletion Policy &amp; ФЗ № 152-ФЗ
+  </div>
+
+  <h2>Способ 1. Мгновенное удаление прямо в приложении (рекомендуется)</h2>
+  <div class="step">
+    <ol>
+      <li>Откройте приложение <strong>«ЮрПомощник»</strong> и перейдите во вкладку <strong>«Профиль»</strong>.</li>
+      <li>Прокрутите до раздела <strong>«Управление персональными данными»</strong>.</li>
+      <li>Нажмите <strong>«Удалить все персональные данные и реестр»</strong> и подтвердите действие.</li>
+    </ol>
+    <p><em>Примечание безопасности Firebase Auth:</em> если вход через Google выполнялся давно, система может попросить повторно войти в аккаунт Google перед удалением учётной записи (требование защиты от несанкционированного удаления).</p>
+  </div>
+
+  <h2>Способ 2. Удаление без доступа к устройству (внешний запрос)</h2>
+  <div class="step">
+    <p>Если вы удалили приложение с телефона или потеряли доступ к устройству, направьте запрос на e-mail поддержки разработчика (указанный в карточке приложения в Google Play / RuStore) с темой <strong>«Запрос на удаление аккаунта ЮрПомощник»</strong> с того же адреса Google (e-mail), который использовался для входа.</p>
+    <p>Срок обработки внешнего запроса: <strong>до 7 рабочих дней</strong> с подтверждением удаления по e-mail.</p>
+  </div>
+
+  <h2>Какие данные удаляются безвозвратно</h2>
+  <ul>
+    <li>Учётная запись пользователя в <strong>Firebase Authentication</strong> (UID, e-mail, отображаемое имя).</li>
+    <li>Все облачные документы пользователя в <strong>Google Cloud Firestore</strong> (<code>users/{uid}</code>, <code>users/{uid}/debts/*</code>, <code>users/{uid}/legal_actions/*</code>).</li>
+    <li>Локальная база данных SQLite/Room (<code>debts_database</code>) с выполнением <code>PRAGMA secure_delete = ON</code>, <code>VACUUM</code> и <code>wal_checkpoint(TRUNCATE)</code>.</li>
+    <li>Локальные настройки профиля и хэш PIN-кода (<code>user_prefs.xml</code>), кэш сгенерированных PDF/CSV документов (<code>cache/docs/</code>) и локальный журнал жалоб на ИИ (<code>ai_safety_reports.jsonl</code>).</li>
+  </ul>
+
+  <h2>Какие данные НЕ сохраняются после удаления</h2>
+  <p>После выполнения удаления приложение не сохраняет резервных копий ваших персональных данных или записей реестра долгов. Срок хранения удалённых данных — <strong>0 дней</strong> (немедленное удаление). При работе в гостевом офлайн-режиме «Инкогнито» облачный аккаунт вообще не создаётся; удаление приложения с устройства полностью удаляет все локальные данные.</p>
+
+  <p><a href="./privacy-policy.html">&larr; Вернуться к Политике конфиденциальности</a></p>
+</body>
+</html>

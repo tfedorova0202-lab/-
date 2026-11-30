@@ -33,11 +33,20 @@ fun AuthScreen(
     val error by viewModel.error.collectAsStateWithLifecycle()
 
     var policyAccepted by remember { mutableStateOf(false) }
+    var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showDisclaimerDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(currentUser, isGuest) {
         if (currentUser != null || isGuest) {
             onAuthSuccess()
         }
+    }
+
+    if (showPrivacyDialog) {
+        PrivacyPolicyDialog(onDismiss = { showPrivacyDialog = false })
+    }
+    if (showDisclaimerDialog) {
+        FinancialDisclaimerDialog(onDismiss = { showDisclaimerDialog = false })
     }
 
     Scaffold(modifier = Modifier.testTag("auth_screen")) { paddingValues ->
@@ -98,14 +107,32 @@ fun AuthScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Данные ваших кредитов и расчетов защищены системной песочницей Android. Родственники и супруг защищены от звонков коллекторов по ст. 4 ФЗ № 230-ФЗ.",
+                        text = "Данные ваших кредитов и расчетов защищены системной песочницей Android. Приложение носит справочно-правовой характер, не является банком/МФО и не связано с госорганами.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                TextButton(
+                    onClick = { showPrivacyDialog = true },
+                    modifier = Modifier.testTag("auth_open_privacy_policy")
+                ) {
+                    Text("Политика конфиденциальности", style = MaterialTheme.typography.labelMedium)
+                }
+                TextButton(
+                    onClick = { showDisclaimerDialog = true },
+                    modifier = Modifier.testTag("auth_open_disclaimer")
+                ) {
+                    Text("Правовой дисклеймер", style = MaterialTheme.typography.labelMedium)
+                }
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
@@ -117,7 +144,7 @@ fun AuthScreen(
                     modifier = Modifier.testTag("policy_checkbox")
                 )
                 Text(
-                    text = "Принимаю Политику конфиденциальности и согласен на безопасную обработку данных",
+                    text = "Я ознакомился(лась) и принимаю Политику конфиденциальности (152-ФЗ) и Правовой дисклеймер",
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(start = 6.dp)
                 )

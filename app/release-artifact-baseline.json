@@ -76,7 +76,8 @@
     "MlKitInitProvider",
     "TransportBackendDiscovery",
     "JobInfoSchedulerService",
-    "AlarmManagerSchedulerBroadcastReceiver"
+    "AlarmManagerSchedulerBroadcastReceiver",
+    "StorePublishingDialog"
   ],
   "forbiddenStringTokens": [
     "ais-dev-",

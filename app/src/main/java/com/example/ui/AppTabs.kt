@@ -221,29 +221,31 @@ fun ToolsTab(
             }
         }
 
-        Card(
-            onClick = onPublishingKitClick,
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
-        ) {
-            Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Storefront,
-                    contentDescription = "Публикация в маркетах",
-                    modifier = Modifier.size(40.dp),
-                    tint = MaterialTheme.colorScheme.tertiary
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Column {
-                    Text(
-                        "Публикация в маркетах приложений", 
-                        style = MaterialTheme.typography.titleMedium, 
-                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+        if (com.example.BuildConfig.DEBUG) {
+            Card(
+                onClick = onPublishingKitClick,
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+            ) {
+                Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Storefront,
+                        contentDescription = "Публикация в маркетах",
+                        modifier = Modifier.size(40.dp),
+                        tint = MaterialTheme.colorScheme.tertiary
                     )
-                    Text(
-                        "Пакет для Google Play, RuStore: карточка ASO, Data Safety, Политика 152-ФЗ и релизный чеклист.", 
-                        style = MaterialTheme.typography.bodySmall
-                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column {
+                        Text(
+                            "Публикация в маркетах приложений (DEBUG)",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                        )
+                        Text(
+                            "Пакет для Google Play, RuStore: карточка ASO, Data Safety, Политика 152-ФЗ и релизный чеклист.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                 }
             }
         }
