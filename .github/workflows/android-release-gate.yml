@@ -79,19 +79,33 @@ jobs:
           ! grep -rnE 'signInAnonymously|signInWithEmailAndPassword|\.apps\.googleusercontent\.com' app/src/main/ || { echo "FAIL: forbidden auth pattern or hardcoded OAuth client ID"; exit 1; }
           echo "ALL RELEASE ARTIFACT & SOURCE GATES PASSED."
 
-      - name: Build Signed Release AAB (only when release keystore secrets are configured)
-        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
+      - name: Check if Release Signing Secrets are Configured
+        id: check_signing
         env:
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "$KEYSTORE_PATH"
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Signed Release AAB (only when release keystore secrets are configured)
+        if: steps.check_signing.outputs.enabled == 'true'
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
           trap 'rm -f "$KEYSTORE_PATH"' EXIT
           ./gradlew :app:bundleRelease --console=plain
 
       - name: Upload Signed Release AAB & R8 Mapping
-        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
+        if: steps.check_signing.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: release-bundle-and-mapping
